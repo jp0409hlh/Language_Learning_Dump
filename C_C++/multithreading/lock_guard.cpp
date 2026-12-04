@@ -1,0 +1,27 @@
+#include <iostream>
+#include <thread>
+#include <mutex>
+
+std::mutex m1;
+int buffer = 0;
+
+
+void task(const char* t_num, int loopFor){
+    std::lock_guard<std::mutex> lock(m1); // automatically calls lock on mutex m1
+    for(int i=0;i<loopFor;++i){
+        buffer++;
+        std::cout << t_num << buffer << std::endl;
+    }
+}
+
+int main(){
+    std::thread t1(task, "T0 ", 10);
+    std::thread t2(task, "T1 ", 10);
+
+    t1.join();
+    t2.join();
+    return 0;
+}
+
+
+
